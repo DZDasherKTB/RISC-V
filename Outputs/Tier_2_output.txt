@@ -1,0 +1,11 @@
+[*] Parsing JSON extensions via extract_RISCV_JSON...
+[*] Scanning AsciiDoc source files in './src'...
+
+CROSS-REFERENCE REPORT
+-> Extensions present in instr_dict.json but NOT in ISA manual:
+c_d, c_f, d_zfa, d_zfhmin, f_zfa, q_zfa, q_zfhmin, s, sdext, ssctr, svinval_h, system, u, zabha_zacas, zawrs, zbkc, zbkx, zbp, zcb, zcmop, zcmp, zfbfmin, zfh_zfa, zibi, zicbo, zicond, zimop, zk, zkn, zknd, zkne, zknh, zks, zksed, zksh, zvabd, zvbc, zvfbdot32f, zvfbfmin, zvfbfwma, zvfofp4min, zvfofp8min, zvfqbdot8f, zvfqldot8f, zvfwbdot16bf, zvfwldot16bf, zvkg, zvkn, zvkned, zvknhb, zvks, zvksed, zvksh, zvqbdot8i, zvqdotq, zvqldot8i, zvzip
+
+-> Extensions mentioned in ISA manual but NOT in instr_dict.json:
+b, hypervisor, sdtrig, shcounterenw, shgatpa, shlcofideleg, shtvala, shvsatpa, shvstvala, shvstvecd, sign, smcdeleg, smdbltrp, smepmp, smmpm, smnpm, smstateen, source, ssaia, ssccfg, ssccptr, sscofpmf, sscounterenw, sscsrind, ssdbltrap, ssdbltrp, ssnpm, ssqosid, ssstateen, ssstrict, sstc, sstvala, sstvecd, ssu64xl, sv39, svade, svadu, svbare, svnapot, svpbmt, svrsw60t59b, svvptc, zalrsc, zam, zama16b, zca, zdinx, zhinx, zhinxmin, zicbom...
+SUMMARY COUNT:
+28 matched, 57 in JSON only, 67 in manual only

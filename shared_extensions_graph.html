@@ -1,0 +1,230 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+                <link href="lib/tom-select/tom-select.css" rel="stylesheet">
+                <script src="lib/tom-select/tom-select.complete.min.js"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 750px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+                <div id="select-menu" class="card-header">
+                    <div class="row no-gutters">
+                        <div class="col-10 pb-2">
+                            <select
+                            class="form-select"
+                            aria-label="Default select example"
+                            onchange="selectNode([value]);"
+                            id="select-node"
+                            placeholder="Select node..."
+                            >
+                                <option selected>Select a Node by ID</option>
+                                
+                                    <option value="zk">zk</option>
+                                
+                                    <option value="zkn">zkn</option>
+                                
+                                    <option value="zknd">zknd</option>
+                                
+                                    <option value="zkne">zkne</option>
+                                
+                                    <option value="zbb">zbb</option>
+                                
+                                    <option value="zbkb">zbkb</option>
+                                
+                                    <option value="zks">zks</option>
+                                
+                                    <option value="zbc">zbc</option>
+                                
+                                    <option value="zbkc">zbkc</option>
+                                
+                                    <option value="zknh">zknh</option>
+                                
+                                    <option value="zksh">zksh</option>
+                                
+                                    <option value="zksed">zksed</option>
+                                
+                                    <option value="zvkn">zvkn</option>
+                                
+                                    <option value="zvkned">zvkned</option>
+                                
+                                    <option value="zvbb">zvbb</option>
+                                
+                                    <option value="zvks">zvks</option>
+                                
+                                    <option value="zvknha">zvknha</option>
+                                
+                                    <option value="zvknhb">zvknhb</option>
+                                
+                                    <option value="zvksh">zvksh</option>
+                                
+                                    <option value="zvksed">zvksed</option>
+                                
+                                    <option value="zbkx">zbkx</option>
+                                
+                            </select>
+                        </div>
+                        <div class="col-2 pb-2">
+                            <button type="button" class="btn btn-primary btn-block" onclick="neighbourhoodHighlight({nodes: []});">Reset Selection</button>
+                        </div>
+                    </div>
+                </div>
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+                  new TomSelect("#select-node",{
+                      create: false,
+                      sortField: {
+                          field: "text",
+                          direction: "asc"
+                      }
+                  });
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#00ffcc", "font": {"color": "white"}, "id": "zk", "label": "zk", "shape": "dot", "title": "Extension: zk"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zkn", "label": "zkn", "shape": "dot", "title": "Extension: zkn"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zknd", "label": "zknd", "shape": "dot", "title": "Extension: zknd"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zkne", "label": "zkne", "shape": "dot", "title": "Extension: zkne"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zbb", "label": "zbb", "shape": "dot", "title": "Extension: zbb"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zbkb", "label": "zbkb", "shape": "dot", "title": "Extension: zbkb"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zks", "label": "zks", "shape": "dot", "title": "Extension: zks"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zbc", "label": "zbc", "shape": "dot", "title": "Extension: zbc"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zbkc", "label": "zbkc", "shape": "dot", "title": "Extension: zbkc"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zknh", "label": "zknh", "shape": "dot", "title": "Extension: zknh"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zksh", "label": "zksh", "shape": "dot", "title": "Extension: zksh"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zksed", "label": "zksed", "shape": "dot", "title": "Extension: zksed"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zvkn", "label": "zvkn", "shape": "dot", "title": "Extension: zvkn"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zvkned", "label": "zvkned", "shape": "dot", "title": "Extension: zvkned"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zvbb", "label": "zvbb", "shape": "dot", "title": "Extension: zvbb"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zvks", "label": "zvks", "shape": "dot", "title": "Extension: zvks"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zvknha", "label": "zvknha", "shape": "dot", "title": "Extension: zvknha"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zvknhb", "label": "zvknhb", "shape": "dot", "title": "Extension: zvknhb"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zvksh", "label": "zvksh", "shape": "dot", "title": "Extension: zvksh"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zvksed", "label": "zvksed", "shape": "dot", "title": "Extension: zvksed"}, {"color": "#00ffcc", "font": {"color": "white"}, "id": "zbkx", "label": "zbkx", "shape": "dot", "title": "Extension: zbkx"}]);
+                  edges = new vis.DataSet([{"from": "zk", "title": "Shared: AES32DSI, AES32DSMI, AES32ESI, AES32ESMI, AES64DS, AES64DSM, AES64ES, AES64ESM, AES64IM, AES64KS1I, AES64KS2, ANDN, CLMUL, CLMULH, ORN, PACK, PACKH, PACKW, ROL, ROLW, ROR, RORI, RORIW, RORW, SHA256SIG0, SHA256SIG1, SHA256SUM0, SHA256SUM1, SHA512SIG0, SHA512SIG0H, SHA512SIG0L, SHA512SIG1, SHA512SIG1H, SHA512SIG1L, SHA512SUM0, SHA512SUM0R, SHA512SUM1, SHA512SUM1R, XNOR, XPERM4, XPERM8", "to": "zkn", "width": 41}, {"from": "zk", "title": "Shared: AES32DSI, AES32DSMI, AES64DS, AES64DSM, AES64IM, AES64KS1I, AES64KS2", "to": "zknd", "width": 7}, {"from": "zkn", "title": "Shared: AES32DSI, AES32DSMI, AES64DS, AES64DSM, AES64IM, AES64KS1I, AES64KS2", "to": "zknd", "width": 7}, {"from": "zk", "title": "Shared: AES32ESI, AES32ESMI, AES64ES, AES64ESM, AES64KS1I, AES64KS2", "to": "zkne", "width": 6}, {"from": "zkn", "title": "Shared: AES32ESI, AES32ESMI, AES64ES, AES64ESM, AES64KS1I, AES64KS2", "to": "zkne", "width": 6}, {"from": "zknd", "title": "Shared: AES64KS1I, AES64KS2", "to": "zkne", "width": 2}, {"from": "zbb", "title": "Shared: ANDN, ORN, ROL, ROLW, ROR, RORI, RORIW, RORW, XNOR", "to": "zbkb", "width": 9}, {"from": "zbb", "title": "Shared: ANDN, ORN, ROL, ROLW, ROR, RORI, RORIW, RORW, XNOR", "to": "zk", "width": 9}, {"from": "zbb", "title": "Shared: ANDN, ORN, ROL, ROLW, ROR, RORI, RORIW, RORW, XNOR", "to": "zkn", "width": 9}, {"from": "zbb", "title": "Shared: ANDN, ORN, ROL, ROLW, ROR, RORI, RORIW, RORW, XNOR", "to": "zks", "width": 9}, {"from": "zbkb", "title": "Shared: ANDN, ORN, PACK, PACKH, PACKW, ROL, ROLW, ROR, RORI, RORIW, RORW, XNOR", "to": "zk", "width": 12}, {"from": "zbkb", "title": "Shared: ANDN, ORN, PACK, PACKH, PACKW, ROL, ROLW, ROR, RORI, RORIW, RORW, XNOR", "to": "zkn", "width": 12}, {"from": "zbkb", "title": "Shared: ANDN, ORN, PACK, PACKH, PACKW, ROL, ROLW, ROR, RORI, RORIW, RORW, XNOR", "to": "zks", "width": 12}, {"from": "zk", "title": "Shared: ANDN, CLMUL, CLMULH, ORN, PACK, PACKH, PACKW, ROL, ROLW, ROR, RORI, RORIW, RORW, XNOR, XPERM4, XPERM8", "to": "zks", "width": 16}, {"from": "zkn", "title": "Shared: ANDN, CLMUL, CLMULH, ORN, PACK, PACKH, PACKW, ROL, ROLW, ROR, RORI, RORIW, RORW, XNOR, XPERM4, XPERM8", "to": "zks", "width": 16}, {"from": "zbc", "title": "Shared: CLMUL, CLMULH", "to": "zbkc", "width": 2}, {"from": "zbc", "title": "Shared: CLMUL, CLMULH", "to": "zk", "width": 2}, {"from": "zbc", "title": "Shared: CLMUL, CLMULH", "to": "zkn", "width": 2}, {"from": "zbc", "title": "Shared: CLMUL, CLMULH", "to": "zks", "width": 2}, {"from": "zbkc", "title": "Shared: CLMUL, CLMULH", "to": "zk", "width": 2}, {"from": "zbkc", "title": "Shared: CLMUL, CLMULH", "to": "zkn", "width": 2}, {"from": "zbkc", "title": "Shared: CLMUL, CLMULH", "to": "zks", "width": 2}, {"from": "zk", "title": "Shared: SHA256SIG0, SHA256SIG1, SHA256SUM0, SHA256SUM1, SHA512SIG0, SHA512SIG0H, SHA512SIG0L, SHA512SIG1, SHA512SIG1H, SHA512SIG1L, SHA512SUM0, SHA512SUM0R, SHA512SUM1, SHA512SUM1R", "to": "zknh", "width": 14}, {"from": "zkn", "title": "Shared: SHA256SIG0, SHA256SIG1, SHA256SUM0, SHA256SUM1, SHA512SIG0, SHA512SIG0H, SHA512SIG0L, SHA512SIG1, SHA512SIG1H, SHA512SIG1L, SHA512SUM0, SHA512SUM0R, SHA512SUM1, SHA512SUM1R", "to": "zknh", "width": 14}, {"from": "zks", "title": "Shared: SM3P0, SM3P1", "to": "zksh", "width": 2}, {"from": "zks", "title": "Shared: SM4ED, SM4KS", "to": "zksed", "width": 2}, {"from": "zvkn", "title": "Shared: VAESDF_VS, VAESDF_VV, VAESDM_VS, VAESDM_VV, VAESEF_VS, VAESEF_VV, VAESEM_VS, VAESEM_VV, VAESKF1_VI, VAESKF2_VI, VAESZ_VS", "to": "zvkned", "width": 11}, {"from": "zvbb", "title": "Shared: VANDN_VV, VANDN_VX, VBREV8_V, VREV8_V, VROL_VV, VROL_VX, VROR_VI, VROR_VV, VROR_VX", "to": "zvkn", "width": 9}, {"from": "zvbb", "title": "Shared: VANDN_VV, VANDN_VX, VBREV8_V, VREV8_V, VROL_VV, VROL_VX, VROR_VI, VROR_VV, VROR_VX", "to": "zvks", "width": 9}, {"from": "zvkn", "title": "Shared: VANDN_VV, VANDN_VX, VBREV8_V, VREV8_V, VROL_VV, VROL_VX, VROR_VI, VROR_VV, VROR_VX", "to": "zvks", "width": 9}, {"from": "zvkn", "title": "Shared: VSHA2CH_VV, VSHA2CL_VV, VSHA2MS_VV", "to": "zvknha", "width": 3}, {"from": "zvkn", "title": "Shared: VSHA2CH_VV, VSHA2CL_VV, VSHA2MS_VV", "to": "zvknhb", "width": 3}, {"from": "zvknha", "title": "Shared: VSHA2CH_VV, VSHA2CL_VV, VSHA2MS_VV", "to": "zvknhb", "width": 3}, {"from": "zvks", "title": "Shared: VSM3C_VI, VSM3ME_VV", "to": "zvksh", "width": 2}, {"from": "zvks", "title": "Shared: VSM4K_VI, VSM4R_VS, VSM4R_VV", "to": "zvksed", "width": 3}, {"from": "zbkx", "title": "Shared: XPERM4, XPERM8", "to": "zk", "width": 2}, {"from": "zbkx", "title": "Shared: XPERM4, XPERM8", "to": "zkn", "width": 2}, {"from": "zbkx", "title": "Shared: XPERM4, XPERM8", "to": "zks", "width": 2}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+                    network.on("selectNode", neighbourhoodHighlight);
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
